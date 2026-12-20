@@ -11,7 +11,7 @@
       },
       "devDependencies": {
         "@ankhorage/devtools": "^2.3.47",
-        "@ankhorage/doctor": "^0.16.29",
+        "@ankhorage/doctor": "^0.16.30",
         "@types/bun": "^1.4.2",
         "@types/node": "^26.6.12",
         "typescript": "^6.0.3",
@@ -27,7 +27,7 @@
 
     "@ankhorage/auth": ["@ankhorage/auth@0.4.0", "", { "dependencies": { "@ankhorage/contracts": "26.0.0", "@ankhorage/store": "^0.2.0" } }, "sha512-oqXom8AXvcd5K1QNc2JHGUiCBiPKM9kRQrqRzyKJzgY8t7J5vDWwqjmF3Mixm/NDN4yeDpH/MvTurzrlEn0A6g=="],
 
-    "@ankhorage/auth-supabase": ["@ankhorage/auth-supabase@2.3.5", "", { "dependencies": { "@ankhorage/auth": "^0.4.0", "@ankhorage/contracts": "^29.19.1", "@ankhorage/store": "^0.2.0", "@noble/hashes": "2.5.1" } }, "sha512-to3uXyEbg9QZxe1zmqnL6svJsQPG5PGMlJpQS2+sjIj/Buvs1GPKGbUwrs3k4d9HZwOahCqcKuvGJIpFxjGz9Q=="],
+    "@ankhorage/auth-supabase": ["@ankhorage/auth-supabase@2.3.6", "", { "dependencies": { "@ankhorage/auth": "^0.4.0", "@ankhorage/contracts": "^29.20.0", "@ankhorage/store": "^0.2.0", "@noble/hashes": "2.5.1" } }, "sha512-7TJodYPcfE0kt1wB35cHYheo4MZzgtp+Z1cKrYixfRstKQdlVGLgNJTp2n9+ZVMIxKykipojd4xAStAbMYJeRQ=="],
 
     "@ankhorage/capability": ["@ankhorage/capability@0.2.2", "", { "dependencies": { "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.85" } }, "sha512-n0cR0HJUuejinPL5AJROilHkSLI9EyaS9n3gi2xithx2bk5cTENSKWDNIihMb0N6aVPWrTXHVWTfrCWkkqszVw=="],
 
@@ -39,7 +39,7 @@
 
     "@ankhorage/devtools": ["@ankhorage/devtools@2.3.47", "", { "dependencies": { "@ankhorage/apm": "^0.8.15", "@ankhorage/capability": "^0.2.2", "@ankhorage/contracts": "^26.3.0", "@ankhorage/project-detector": "^0.3.5", "@ankhorage/rules-repository": "0.2.3", "@ankhorage/utility": "^0.5.5", "@changesets/cli": "^3.0.3", "@eslint/compat": "^2.1.1", "@eslint/js": "^10.0.1", "@next/eslint-plugin-next": "^16.4.5", "eslint": "^10.14.0", "eslint-config-prettier": "^10.1.8", "eslint-plugin-import": "^2.32.0", "eslint-plugin-prettier": "^5.5.7", "eslint-plugin-react": "^7.37.5", "eslint-plugin-react-hooks": "^7.1.1", "eslint-plugin-react-native": "^5.0.0", "eslint-plugin-security": "^4.2.1", "eslint-plugin-simple-import-sort": "^14.0.0", "eslint-plugin-unused-imports": "^4.4.1", "knip": "^6.44.1", "prettier": "^3.9.10", "typescript": "~6.0.3", "typescript-eslint": "^8.72.1" }, "bin": { "ankhorage-knip": "dist/cli/bin/knip.js", "ankhorage-eslint": "dist/cli/bin/eslint.js", "ankhorage-prettier": "dist/cli/bin/prettier.js", "ankhorage-changeset": "dist/cli/bin/changeset.js", "ankhorage-structure": "dist/cli/bin/structure.js", "ankhorage-repository": "dist/cli/bin/repository.js", "ankhorage-apm-release": "dist/cli/bin/apm-release.js" } }, "sha512-BZfqwlx4HN/QinTrkiPVEXK0DMCuRMTVvkn3SD4Vp4lmqp4c5I44jPUt9LxDgLLNaacvGNyivP3dSr/3o31wfg=="],
 
-    "@ankhorage/doctor": ["@ankhorage/doctor@0.16.29", "", { "dependencies": { "@ankhorage/auth-supabase": "^2.3.5", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.19.1", "@ankhorage/dependency-graph": "^1.5.3", "@ankhorage/rules-architecture": "^0.8.0", "@ankhorage/rules-repository": "^0.9.0", "@ankhorage/rules-repository-legacy": "npm:@ankhorage/rules-repository@0.7.0", "@ankhorage/utility": "^1.14.0" }, "bin": { "ankhorage-doctor": "dist/cli/standalone.js" } }, "sha512-3k2lF46czDZ3+99xfem4ctfmLu4aFZDWxDrnu2d00Asp6yXZ9w1CUYs9FGjq7hSW4UZeO3CPvKmetBf5skDxhw=="],
+    "@ankhorage/doctor": ["@ankhorage/doctor@0.16.31", "", { "dependencies": { "@ankhorage/auth-supabase": "^2.3.6", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^29.20.0", "@ankhorage/dependency-graph": "^1.5.3", "@ankhorage/rules-architecture": "^0.8.0", "@ankhorage/rules-repository": "^0.9.0", "@ankhorage/rules-repository-legacy": "npm:@ankhorage/rules-repository@0.7.0", "@ankhorage/utility": "^1.14.0" }, "bin": { "ankhorage-doctor": "dist/cli/standalone.js" } }, "sha512-7acu9Lwmj4FkFxe1qa2C3VD44lvGt7fl80ot6uGkWGLHvJqJydf9ps8vO2i5BPRyyqGl7QQ0RZpjMYflESrnvw=="],
 
     "@ankhorage/graph": ["@ankhorage/graph@0.3.1", "", {}, "sha512-d103XvzbI1ej7K0pwbj9A3Ca+1FkAtZAC981gOcx+RWMkh/2GTijQy6TB9JISSvxUX66RNuihvC6XZwmJzExUA=="],
 
