@@ -106,12 +106,12 @@
     "changeset:status": "ankhorage-changeset status --since=origin/main"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.3",
+    "@ankhorage/ankh": "^0.13.53",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.2.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.3.47",
+    "@ankhorage/devtools": "^3.4.68",
     "@ankhorage/doctor": "^0.16.59",
     "@types/bun": "^1.4.2",
     "@types/node": "^26.6.12",
