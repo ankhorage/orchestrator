@@ -111,7 +111,7 @@
     "@ankhorage/contracts": "^31.3.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.3.47",
+    "@ankhorage/devtools": "^3.4.73",
     "@ankhorage/doctor": "^0.16.60",
     "@types/bun": "^1.4.2",
     "@types/node": "^26.6.12",
