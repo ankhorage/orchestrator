@@ -1,14 +1,14 @@
 import type { ModuleAction } from '../actions/types';
 
 export interface ModuleContext<TConfig = unknown> {
-  projectRoot: string;
-  moduleId: string;
   config: TConfig;
+  moduleId: string;
+  projectRoot: string;
 }
 
 export interface ModuleDefinition<TConfig = unknown> {
   id: string;
-  version?: string;
   dependencies?: string[];
-  plan(context: ModuleContext<TConfig>): Promise<ModuleAction[]> | ModuleAction[];
+  version?: string;
+  plan(context: ModuleContext<TConfig>): ModuleAction[] | Promise<ModuleAction[]>;
 }

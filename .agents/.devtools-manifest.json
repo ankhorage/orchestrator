@@ -1,26 +1,21 @@
 {
   "schemaVersion": 1,
-  "sourceDevtoolsVersion": "2.3.47",
   "skills": {
     "ankhorage-coding-rules": {
       "files": {
         ".agents/skills/ankhorage-coding-rules/agents/openai.yaml": "sha256:d4c418aba3af19bd7cab27ccf6f86a14af426646b0d9c66ae9535fc3b7f861bb",
-        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:68654d8ad1ba84454bbdb348c721eafb59843836d96c84545daf6dfb7a7b160f"
-      }
-    },
-    "hexagonal-architecture": {
-      "files": {
-        ".agents/skills/hexagonal-architecture/agents/openai.yaml": "sha256:08b26061855365ad27db2cff8ebefaaf400108362f9b2319e35d93cf64f21646",
-        ".agents/skills/hexagonal-architecture/SKILL.md": "sha256:f3c3140005614f2a007c6f3e43d15b23483d2afe6d3347144e1204d680c18ad8"
+        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:880b584c7be135ad508b16933c2e0ca50cd1edbfdd2160b5f07bad2c27940fa9"
       }
     },
     "ankhorage-project-structure": {
       "files": {
         ".agents/skills/ankhorage-project-structure/agents/openai.yaml": "sha256:31c7daf632ab023cefcb72137ec953f1ccdaca0af420ae26e12f1d736b69b679",
         ".agents/skills/ankhorage-project-structure/references/architecture-profiles.md": "sha256:3d477baa978507e2c73d8f112a7665a4488cda49dbb2c501dcd8f32fa30f7372",
+        ".agents/skills/ankhorage-project-structure/references/hexagonal-architecture.md": "sha256:f3c3140005614f2a007c6f3e43d15b23483d2afe6d3347144e1204d680c18ad8",
         ".agents/skills/ankhorage-project-structure/references/hexagonal-invariants.md": "sha256:c18af5db73e843931d71182d0b5dd7a09cfbf506aa1793724072e3c677aec5c5",
-        ".agents/skills/ankhorage-project-structure/SKILL.md": "sha256:e36fc5f1e9dffc2eb38c469e27f05f744bb25b8172315695b88bb5080444516d"
+        ".agents/skills/ankhorage-project-structure/SKILL.md": "sha256:0abcb42e375af1aaa28a0b374fa522d90d352d6361951769ed1e9769a84ed0f5"
       }
     }
-  }
+  },
+  "sourceDevtoolsVersion": "4.0.92"
 }

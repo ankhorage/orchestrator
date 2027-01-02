@@ -2,7 +2,7 @@ import type { FileSystem } from './types';
 
 interface PatchAnchor {
   find: string;
-  position: 'before' | 'after';
+  position: 'after' | 'before';
 }
 
 function startMarker(blockId: string): string {
@@ -14,10 +14,10 @@ function endMarker(blockId: string): string {
 }
 
 export async function insertTextBlock(args: {
-  fileSystem: FileSystem;
-  filePath: string;
   blockId: string;
   content: string;
+  filePath: string;
+  fileSystem: FileSystem;
   anchor?: PatchAnchor;
 }): Promise<void> {
   const { fileSystem, filePath, blockId, content, anchor } = args;
@@ -49,9 +49,9 @@ export async function insertTextBlock(args: {
 }
 
 export async function removeTextBlock(args: {
-  fileSystem: FileSystem;
-  filePath: string;
   blockId: string;
+  filePath: string;
+  fileSystem: FileSystem;
 }): Promise<void> {
   const { fileSystem, filePath, blockId } = args;
   const existing = await fileSystem.readText(filePath);

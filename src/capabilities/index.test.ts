@@ -1,7 +1,9 @@
-import { areCapabilityCatalogsEqual, isCapabilityCatalog } from '@ankhorage/capability';
 import { describe, expect, test } from 'bun:test';
 
+import { areCapabilityCatalogsEqual, isCapabilityCatalog } from '@ankhorage/capability';
+
 import packageJson from '../../package.json';
+
 import { CAPABILITIES } from './index.js';
 
 describe('Orchestrator capabilities', () => {

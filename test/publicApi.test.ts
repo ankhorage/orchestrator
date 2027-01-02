@@ -1,7 +1,6 @@
+import { describe, expect, test } from 'bun:test';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-
-import { describe, expect, test } from 'bun:test';
 
 import { CAPABILITIES } from '../src/capabilities/index';
 import * as publicApi from '../src/index';

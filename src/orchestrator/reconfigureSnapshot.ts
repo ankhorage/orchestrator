@@ -4,15 +4,15 @@ import { resolveProjectPath } from '../fs/paths';
 import type { FileSystem } from '../fs/types';
 import type { AppliedOperation } from '../ledger/types';
 
-export type ReconfigureFileSnapshot = ReadonlyMap<string, string | null>;
+export type ReconfigureFileSnapshot = ReadonlyMap<string, null | string>;
 
 export async function captureReconfigureFileSnapshot(args: {
-  readonly projectRoot: string;
   readonly applied: readonly AppliedOperation[];
   readonly fileSystem: FileSystem;
+  readonly projectRoot: string;
 }): Promise<ReconfigureFileSnapshot> {
   const paths = [...new Set(args.applied.map(getFilePath).filter(isDefined))].sort(compareText);
-  const snapshot = new Map<string, string | null>();
+  const snapshot = new Map<string, null | string>();
 
   for (const relativePath of paths) {
     snapshot.set(
@@ -25,9 +25,9 @@ export async function captureReconfigureFileSnapshot(args: {
 }
 
 export async function restoreReconfigureFileSnapshot(args: {
+  readonly fileSystem: FileSystem;
   readonly projectRoot: string;
   readonly snapshot: ReconfigureFileSnapshot;
-  readonly fileSystem: FileSystem;
 }): Promise<void> {
   for (const [relativePath, content] of args.snapshot) {
     const absolutePath = resolveProjectPath(args.projectRoot, relativePath);
