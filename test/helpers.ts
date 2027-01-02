@@ -10,9 +10,9 @@ import type { ModuleDefinition } from '../src/module/types';
 import { createOrchestratorWithServices } from '../src/orchestrator/createOrchestrator';
 
 interface RecordedCommand {
-  cwd: string;
-  command: string;
   args: string[];
+  command: string;
+  cwd: string;
 }
 
 class MemoryFileSystem implements FileSystem {
@@ -24,7 +24,7 @@ class MemoryFileSystem implements FileSystem {
     return Promise.resolve(this.files.has(filePath));
   }
 
-  readText(filePath: string): Promise<string | null> {
+  readText(filePath: string): Promise<null | string> {
     return Promise.resolve(this.files.get(filePath) ?? null);
   }
 
@@ -46,7 +46,7 @@ class MemoryFileSystem implements FileSystem {
     return Promise.resolve();
   }
 
-  async readJson<T>(filePath: string): Promise<T | null> {
+  async readJson<T>(filePath: string): Promise<null | T> {
     const text = await this.readText(filePath);
     return text === null ? null : (JSON.parse(text) as T);
   }

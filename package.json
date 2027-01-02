@@ -2,18 +2,6 @@
   "name": "@ankhorage/orchestrator",
   "version": "0.4.6",
   "description": "Headless lifecycle engine for deterministic Ankhorage project modules.",
-  "type": "module",
-  "license": "MIT",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/orchestrator.git"
-  },
-  "homepage": "https://github.com/ankhorage/orchestrator#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/orchestrator/issues"
-  },
   "keywords": [
     "ankhorage",
     "automation",
@@ -23,9 +11,22 @@
     "orchestration",
     "typescript"
   ],
-  "files": [
-    "dist"
-  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/orchestrator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/orchestrator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/orchestrator/issues"
+  },
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -40,6 +41,9 @@
       "default": "./dist/capabilities/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "ankh": {
     "category": "orchestrator",
     "provider": "./dist/cli/index.js",
@@ -93,32 +97,29 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "ankhorage-prettier --check README.md",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "test": "bun test",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "changeset": "ankhorage-changeset",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip",
-    "changeset:status": "ankhorage-changeset status --since=origin/main"
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.3",
+    "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.17.1"
+    "@ankhorage/contracts": "^31.18.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.3.47",
+    "@ankhorage/devtools": "^4.0.92",
     "@ankhorage/doctor": "^0.16.80",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.2",
-  "publishConfig": {
-    "access": "public"
   }
 }

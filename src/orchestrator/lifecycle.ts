@@ -7,6 +7,7 @@ import {
 } from '../ledger/store';
 import type { ModuleLedger } from '../ledger/types';
 import type { ModuleDefinition } from '../module/types';
+
 import { executeModuleActions } from './actionExecutor';
 import { resolveInstallOrder } from './dependencyGraph';
 import {
@@ -17,10 +18,10 @@ import {
 import { uninstallFromLedger } from './uninstall';
 
 export interface ModuleLifecycleContext {
+  readonly commandExecutor: OrchestratorServices['commandExecutor'];
+  readonly fileSystem: OrchestratorServices['fileSystem'];
   readonly projectRoot: string;
   readonly registry: ReadonlyMap<string, ModuleDefinition>;
-  readonly fileSystem: OrchestratorServices['fileSystem'];
-  readonly commandExecutor: OrchestratorServices['commandExecutor'];
   readonly now: () => string;
 }
 

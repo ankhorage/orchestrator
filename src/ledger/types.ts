@@ -3,51 +3,51 @@ import type { ModuleAction } from '../actions/types';
 interface PackageAdditionOperation {
   kind: 'pkg-add';
   name: string;
-  version?: string;
   dev?: boolean;
+  version?: string;
 }
 
 interface FileWriteOperation {
   kind: 'file-write';
   path: string;
-  prevContent: string | null;
+  prevContent: null | string;
 }
 
 interface TextBlockInsertOperation {
-  kind: 'text-block-insert';
-  path: string;
   blockId: string;
   created: boolean;
+  kind: 'text-block-insert';
+  path: string;
 }
 
 interface JsonSetOperation {
-  kind: 'json-set';
-  path: string;
   jsonPath: string;
-  prevExists: boolean;
-  prev: unknown;
+  kind: 'json-set';
   next: unknown;
+  path: string;
+  prev: unknown;
+  prevExists: boolean;
 }
 
 interface JsonFileSnapshotOperation {
   kind: 'json-file-snapshot';
   path: string;
-  prevContent: string | null;
+  prevContent: null | string;
 }
 
 export type AppliedOperation =
-  | PackageAdditionOperation
   | FileWriteOperation
-  | TextBlockInsertOperation
+  | JsonFileSnapshotOperation
   | JsonSetOperation
-  | JsonFileSnapshotOperation;
+  | PackageAdditionOperation
+  | TextBlockInsertOperation;
 
 export interface ModuleLedger {
-  moduleId: string;
-  moduleVersion?: string;
-  installedAt: string;
-  config: unknown;
-  dependencies: string[];
   actions: ModuleAction[];
   applied: AppliedOperation[];
+  config: unknown;
+  dependencies: string[];
+  installedAt: string;
+  moduleId: string;
+  moduleVersion?: string;
 }

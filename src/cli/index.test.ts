@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import packageJson from '../../package.json';
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import provider from './index';
 
 describe('orchestrator Ankh provider', () => {

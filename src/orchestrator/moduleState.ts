@@ -2,38 +2,38 @@ import type { ModuleLedger } from '../ledger/types';
 import type { ModuleDefinition } from '../module/types';
 
 export interface ModuleRegistrationState {
-  readonly version?: string;
   readonly dependencies: readonly string[];
+  readonly version?: string;
 }
 
 export interface ModuleInstallationState {
-  readonly version?: string;
-  readonly installedAt: string;
   readonly config: unknown;
   readonly dependencies: readonly string[];
   readonly dependents: readonly string[];
+  readonly installedAt: string;
+  readonly version?: string;
 }
 
 export interface AvailableUninstalledModuleState {
-  readonly moduleId: string;
   readonly available: true;
   readonly installed: false;
+  readonly moduleId: string;
   readonly registration: ModuleRegistrationState;
 }
 
 export interface AvailableInstalledModuleState {
-  readonly moduleId: string;
   readonly available: true;
-  readonly installed: true;
-  readonly registration: ModuleRegistrationState;
   readonly installation: ModuleInstallationState;
+  readonly installed: true;
+  readonly moduleId: string;
+  readonly registration: ModuleRegistrationState;
 }
 
 export interface UnavailableInstalledModuleState {
-  readonly moduleId: string;
   readonly available: false;
-  readonly installed: true;
   readonly installation: ModuleInstallationState;
+  readonly installed: true;
+  readonly moduleId: string;
 }
 
 export type ModuleState =

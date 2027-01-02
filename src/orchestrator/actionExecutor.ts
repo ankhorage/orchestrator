@@ -7,14 +7,16 @@ import { resolveProjectPath } from '../fs/paths';
 import type { CommandExecutor, FileSystem } from '../fs/types';
 import type { AppliedOperation } from '../ledger/types';
 
+import { revertAppliedOperations } from './revertAppliedOperations';
+
 type JsonBuffer = Map<string, { doc: Record<string, unknown> }>;
 
 export async function executeModuleActions(args: {
-  projectRoot: string;
   actions: ModuleAction[];
-  fileSystem: FileSystem;
   commandExecutor: CommandExecutor;
+  fileSystem: FileSystem;
   moduleId: string;
+  projectRoot: string;
 }): Promise<AppliedOperation[]> {
   const { projectRoot, actions, fileSystem, commandExecutor, moduleId } = args;
   const applied: AppliedOperation[] = [];
@@ -132,7 +134,7 @@ export async function executeModuleActions(args: {
     return applied;
   } catch (error) {
     await flushJson();
-    await rollbackAppliedOperations({
+    await revertAppliedOperations({
       projectRoot,
       applied,
       fileSystem,
@@ -143,85 +145,13 @@ export async function executeModuleActions(args: {
   }
 }
 
-async function rollbackAppliedOperations(args: {
-  projectRoot: string;
-  applied: AppliedOperation[];
-  fileSystem: FileSystem;
-  commandExecutor: CommandExecutor;
-  moduleId: string;
-}): Promise<void> {
-  const { projectRoot, applied, fileSystem, commandExecutor, moduleId } = args;
-
-  for (const operation of [...applied].reverse()) {
-    switch (operation.kind) {
-      case 'file-write': {
-        if (operation.prevContent === null) {
-          await fileSystem.remove(resolveProjectPath(projectRoot, operation.path));
-        } else {
-          await fileSystem.writeText(
-            resolveProjectPath(projectRoot, operation.path),
-            operation.prevContent,
-          );
-        }
-        break;
-      }
-
-      case 'text-block-insert': {
-        if (operation.created) {
-          await fileSystem.remove(resolveProjectPath(projectRoot, operation.path));
-        } else {
-          const absolutePath = resolveProjectPath(projectRoot, operation.path);
-          const { removeTextBlock } = await import('../fs/patchTextBlock');
-          await removeTextBlock({
-            fileSystem,
-            filePath: absolutePath,
-            blockId: operation.blockId,
-          });
-        }
-        break;
-      }
-
-      case 'pkg-add': {
-        const result = await commandExecutor.exec(projectRoot, 'bun', ['remove', operation.name]);
-        if (result.code !== 0) {
-          throw new Error(
-            `Package uninstall failed for ${operation.name} (${moduleId}): ${
-              result.stderr || result.stdout
-            }`,
-          );
-        }
-        break;
-      }
-
-      case 'json-file-snapshot': {
-        const absolutePath = resolveProjectPath(projectRoot, operation.path);
-        if (operation.prevContent === null) {
-          await fileSystem.remove(absolutePath);
-        } else {
-          await fileSystem.writeText(absolutePath, operation.prevContent);
-        }
-        break;
-      }
-
-      case 'json-set': {
-        break;
-      }
-
-      default: {
-        const exhaustive: never = operation;
-        return exhaustive;
-      }
-    }
-  }
-}
-
 async function stageJsonSet(args: {
   action: JsonSetAction;
-  projectRoot: string;
+  applied: AppliedOperation[];
   fileSystem: FileSystem;
   jsonBuffer: JsonBuffer;
   jsonSnapshots: Set<string>;
-  applied: AppliedOperation[];
+  projectRoot: string;
 }): Promise<void> {
   const { action, projectRoot, fileSystem, jsonBuffer, jsonSnapshots, applied } = args;
   const absolutePath = resolveProjectPath(projectRoot, action.path);

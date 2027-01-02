@@ -13,7 +13,7 @@ export class NodeFileSystem implements FileSystem {
     }
   }
 
-  async readText(filePath: string): Promise<string | null> {
+  async readText(filePath: string): Promise<null | string> {
     try {
       return await fs.readFile(filePath, 'utf8');
     } catch {
@@ -34,7 +34,7 @@ export class NodeFileSystem implements FileSystem {
     await fs.rm(targetPath, { recursive: true, force: true });
   }
 
-  async readJson<T>(filePath: string): Promise<T | null> {
+  async readJson<T>(filePath: string): Promise<null | T> {
     const text = await this.readText(filePath);
     if (text === null) {
       return null;

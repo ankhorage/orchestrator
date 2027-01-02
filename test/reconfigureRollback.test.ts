@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { defineModule, type ModuleAction } from '../src/index';
+
 import { createTestOrchestrator } from './helpers';
 
 interface MutableResourceConfig {

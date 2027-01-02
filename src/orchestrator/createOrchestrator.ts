@@ -3,6 +3,7 @@ import { NodeFileSystem } from '../fs/fileSystem';
 import type { OrchestratorServices } from '../fs/types';
 import { listModuleLedgers } from '../ledger/store';
 import type { ModuleDefinition } from '../module/types';
+
 import { createModuleRegistry } from './dependencyGraph';
 import {
   installRequestedModule,
@@ -39,9 +40,9 @@ export interface RemoveModuleResult {
 }
 
 export interface Orchestrator {
-  listModules(): Promise<readonly ModuleState[]>;
   getModule(moduleId: string): Promise<ModuleState | null>;
   installModule(moduleId: string, options: InstallModuleOptions): Promise<InstallModuleResult>;
+  listModules(): Promise<readonly ModuleState[]>;
   reconfigureModule(
     moduleId: string,
     options: ReconfigureModuleOptions,

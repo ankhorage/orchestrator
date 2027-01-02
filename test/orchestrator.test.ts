@@ -7,6 +7,7 @@ import {
   type ModuleState,
 } from '../src/index';
 import { ledgerPath } from '../src/ledger/helpers';
+
 import { createTestOrchestrator } from './helpers';
 
 describe('createOrchestrator', () => {
@@ -114,9 +115,9 @@ describe('createOrchestrator', () => {
           type: 'write-files',
           files: [
             {
-              path: 'src/base.ts',
               content: 'export const base = true;\n',
               overwrite: true,
+              path: 'src/base.ts',
             },
           ],
         },
@@ -131,9 +132,9 @@ describe('createOrchestrator', () => {
           type: 'write-files',
           files: [
             {
-              path: 'src/feature.ts',
               content: 'export const feature = true;\n',
               overwrite: true,
+              path: 'src/feature.ts',
             },
           ],
         },
@@ -235,9 +236,9 @@ describe('createOrchestrator', () => {
           type: 'write-files',
           files: [
             {
-              path: 'src/modules/localization/index.ts',
               content: 'export const locale = "en";\n',
               overwrite: true,
+              path: 'src/modules/localization/index.ts',
             },
           ],
         },
@@ -333,9 +334,9 @@ describe('createOrchestrator', () => {
           type: 'write-files',
           files: [
             {
-              path: 'src/setup.ts',
               content: 'export const ready = true;\n',
               overwrite: true,
+              path: 'src/setup.ts',
             },
           ],
         },
@@ -448,7 +449,7 @@ describe('createOrchestrator', () => {
       plan: () => [
         {
           type: 'ensure-packages',
-          add: [{ name: '@scope/pkg', version: '^1.2.3', dev: true }, { name: 'plain-pkg' }],
+          add: [{ dev: true, name: '@scope/pkg', version: '^1.2.3' }, { name: 'plain-pkg' }],
         },
       ],
     };
